@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости{% endblock %}
+
+
+{% block content %}
+<h2>Все новости</h2>
+{% for post in posts %}
+    <article>
+        <h3>
+            <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
+        </h3>
+        <p>{{ post.preview }}</p>
+        <small>
+            Автор: {{ post.author.user.username }}, 
+            Дата: {{ post.created_at|date:"d.m.Y H:i" }},
+            Рейтинг: {{ post.rating }}
+        </small>
+        <hr>
+    </article>
+{% empty %}
+    <p>Нет новостей.</p>
+{% endfor %}
+{% endblock %}

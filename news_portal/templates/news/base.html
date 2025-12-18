@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}News Portal{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'post_list' %}">News Portal</a></h1>
+        <nav>
+            <a href="{% url 'post_list' %}">Все новости</a>
+            {% if user.is_authenticated %}
+                <a href="/admin/">Админка</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        <!-- Содержимое страниц -->
+        {% endblock %}
+    </main>
+</body>
+</html>

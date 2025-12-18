@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+
+{% block content %}
+<article>
+    <h1>{{ post.title }}</h1>
+    <p><strong>Автор:</strong> {{ post.author.user.username }}</p>
+    <p><strong>Дата:</strong> {{ post.created_at|date:"d.m.Y H:i" }}</p>
+    <p><strong>Рейтинг:</strong> {{ post.rating }}</p>
+    
+    <div>
+        {{ post.content|linebreaks }}
+    </div>
+    
+    <hr>
+    <h3>Комментарии</h3>
+    {% for comment in post.comments.all %}
+        <div>
+            <p><strong>{{ comment.user.username }}:</strong> {{ comment.content }}</p>
+            <small>{{ comment.created_at|date:"d.m.Y H:i" }} (Рейтинг: {{ comment.rating }})</small>
+        </div>
+    {% empty %}
+        <p>Пока нет комментариев.</p>
+    {% endfor %}
+</article>
+{% endblock %}
